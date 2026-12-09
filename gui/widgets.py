@@ -38,6 +38,34 @@ class TarihKutusu(DateEntry):
     def _determine_downarrow_name(self, event=None):
         self._downarrow_name = self.OK_PARCASI
 
+    def drop_down(self):
+        """
+        Oka tıklanınca: takvim açıksa kapatır, kapalıysa kutunun altında açar.
+        Sağda yer yoksa (yönetici ekranının sağ üstündeki kutular gibi) takvim kutunun
+        sağ kenarına hizalanır ve sola doğru açılır; böylece pencereden taşmaz.
+        """
+        if self._calendar.winfo_ismapped():
+            self._top_cal.withdraw()
+            return
+        self._validate_date()                 # elle yazılmış hatalı tarih düzeltilir
+        x, y = self._get_takvim_konumu()
+        self._top_cal.geometry("+" + str(x) + "+" + str(y))
+        self._top_cal.deiconify()
+        self._calendar.focus_set()
+        self._calendar.selection_set(self.parse_date(self.get()))
+
+    def _get_takvim_konumu(self) -> tuple:
+        """Takvimin ekrandaki sol üst köşesi: kutunun altı, gerekirse sola kaydırılmış."""
+        self._top_cal.update_idletasks()      # takvimin genişliği hesaplansın
+        genislik = self._top_cal.winfo_reqwidth()
+        pencere = self.winfo_toplevel()
+        sag_sinir = pencere.winfo_rootx() + pencere.winfo_width()
+        x = self.winfo_rootx()
+        if x + genislik > sag_sinir:
+            x = self.winfo_rootx() + self.winfo_width() - genislik   # sağ kenarlar hizalı
+        y = self.winfo_rooty() + self.winfo_height()
+        return max(x, 0), y
+
     def _on_focus_out_cal(self, event):
         """Takvim odağı kaybedince kapanır; tek istisna, farenin kutunun okunda olması."""
         if self._is_fare_okta():
