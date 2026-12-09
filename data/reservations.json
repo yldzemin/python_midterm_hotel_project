@@ -1,0 +1,597 @@
+[
+  {
+    "rez_no": "R-1001",
+    "musteri": {
+      "ad": "Defne",
+      "soyad": "Aksoy",
+      "telefon": "05324417820"
+    },
+    "oda_no": "106",
+    "oda_tipi": "Aile Odası",
+    "giris": "2026-10-31",
+    "cikis": "2026-11-05",
+    "kisi_sayisi": 3,
+    "gecelik_fiyat": 2750,
+    "toplam_ucret": 14300.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-10-22"
+  },
+  {
+    "rez_no": "R-1002",
+    "musteri": {
+      "ad": "Kerem",
+      "soyad": "Yıldırım",
+      "telefon": "05051236694"
+    },
+    "oda_no": "302",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-11-10",
+    "cikis": "2026-11-18",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 14742.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-01"
+  },
+  {
+    "rez_no": "R-1003",
+    "musteri": {
+      "ad": "Nehir",
+      "soyad": "Çelik",
+      "telefon": "05427781203"
+    },
+    "oda_no": "204",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-11-15",
+    "cikis": "2026-11-17",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 3900.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-06"
+  },
+  {
+    "rez_no": "R-1004",
+    "musteri": {
+      "ad": "Ozan",
+      "soyad": "Kurt",
+      "telefon": "05366120457"
+    },
+    "oda_no": "206",
+    "oda_tipi": "Suit",
+    "giris": "2026-11-20",
+    "cikis": "2026-11-23",
+    "kisi_sayisi": 3,
+    "gecelik_fiyat": 4450,
+    "toplam_ucret": 15130.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-11"
+  },
+  {
+    "rez_no": "R-1005",
+    "musteri": {
+      "ad": "Ilgaz",
+      "soyad": "Şahin",
+      "telefon": "05458830911"
+    },
+    "oda_no": "305",
+    "oda_tipi": "Aile Odası",
+    "giris": "2026-11-25",
+    "cikis": "2026-12-01",
+    "kisi_sayisi": 4,
+    "gecelik_fiyat": 2750,
+    "toplam_ucret": 17600.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-16"
+  },
+  {
+    "rez_no": "R-1006",
+    "musteri": {
+      "ad": "Zehra",
+      "soyad": "Öztürk",
+      "telefon": "05312298746"
+    },
+    "oda_no": "104",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-11-28",
+    "cikis": "2026-12-02",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 8190.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-19"
+  },
+  {
+    "rez_no": "R-1007",
+    "musteri": {
+      "ad": "Baran",
+      "soyad": "Aydın",
+      "telefon": "05074409358"
+    },
+    "oda_no": "101",
+    "oda_tipi": "Tek Kişilik",
+    "giris": "2026-11-30",
+    "cikis": "2026-12-05",
+    "kisi_sayisi": 1,
+    "gecelik_fiyat": 1350,
+    "toplam_ucret": 7020.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-21"
+  },
+  {
+    "rez_no": "R-1008",
+    "musteri": {
+      "ad": "Nehir",
+      "soyad": "Çelik",
+      "telefon": "05427781203"
+    },
+    "oda_no": "202",
+    "oda_tipi": "Tek Kişilik",
+    "giris": "2026-12-02",
+    "cikis": "2026-12-04",
+    "kisi_sayisi": 1,
+    "gecelik_fiyat": 1350,
+    "toplam_ucret": 2700.0,
+    "durum": "İptal",
+    "olusturma_tarihi": "2026-11-23"
+  },
+  {
+    "rez_no": "R-1009",
+    "musteri": {
+      "ad": "Selin",
+      "soyad": "Doğan",
+      "telefon": "05551873045"
+    },
+    "oda_no": "301",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-12-04",
+    "cikis": "2026-12-11",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 12987.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-25"
+  },
+  {
+    "rez_no": "R-1010",
+    "musteri": {
+      "ad": "Emir",
+      "soyad": "Güneş",
+      "telefon": "05302264519"
+    },
+    "oda_no": "205",
+    "oda_tipi": "Aile Odası",
+    "giris": "2026-12-05",
+    "cikis": "2026-12-11",
+    "kisi_sayisi": 3,
+    "gecelik_fiyat": 2750,
+    "toplam_ucret": 17050.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-26"
+  },
+  {
+    "rez_no": "R-1011",
+    "musteri": {
+      "ad": "İpek",
+      "soyad": "Koç",
+      "telefon": "05389917262"
+    },
+    "oda_no": "303",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-12-06",
+    "cikis": "2026-12-10",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 7800.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-27"
+  },
+  {
+    "rez_no": "R-1012",
+    "musteri": {
+      "ad": "Lâl",
+      "soyad": "Erdem",
+      "telefon": "05417738625"
+    },
+    "oda_no": "106",
+    "oda_tipi": "Aile Odası",
+    "giris": "2026-12-06",
+    "cikis": "2026-12-15",
+    "kisi_sayisi": 4,
+    "gecelik_fiyat": 2750,
+    "toplam_ucret": 23265.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-27"
+  },
+  {
+    "rez_no": "R-1013",
+    "musteri": {
+      "ad": "Tuna",
+      "soyad": "Arslan",
+      "telefon": "05436652180"
+    },
+    "oda_no": "103",
+    "oda_tipi": "Tek Kişilik",
+    "giris": "2026-12-07",
+    "cikis": "2026-12-10",
+    "kisi_sayisi": 1,
+    "gecelik_fiyat": 1350,
+    "toplam_ucret": 4050.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-28"
+  },
+  {
+    "rez_no": "R-1014",
+    "musteri": {
+      "ad": "Arda",
+      "soyad": "Kılıç",
+      "telefon": "05069345172"
+    },
+    "oda_no": "104",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-12-07",
+    "cikis": "2026-12-12",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 10140.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-28"
+  },
+  {
+    "rez_no": "R-1015",
+    "musteri": {
+      "ad": "Ece",
+      "soyad": "Polat",
+      "telefon": "05346628031"
+    },
+    "oda_no": "304",
+    "oda_tipi": "Aile Odası",
+    "giris": "2026-12-07",
+    "cikis": "2026-12-11",
+    "kisi_sayisi": 4,
+    "gecelik_fiyat": 2750,
+    "toplam_ucret": 11000.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-28"
+  },
+  {
+    "rez_no": "R-1016",
+    "musteri": {
+      "ad": "Umut",
+      "soyad": "Karaca",
+      "telefon": "05558104927"
+    },
+    "oda_no": "101",
+    "oda_tipi": "Tek Kişilik",
+    "giris": "2026-12-08",
+    "cikis": "2026-12-12",
+    "kisi_sayisi": 1,
+    "gecelik_fiyat": 1350,
+    "toplam_ucret": 5670.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-29"
+  },
+  {
+    "rez_no": "R-1017",
+    "musteri": {
+      "ad": "Duru",
+      "soyad": "Ateş",
+      "telefon": "05327713658"
+    },
+    "oda_no": "203",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-12-08",
+    "cikis": "2026-12-11",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 5850.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-29"
+  },
+  {
+    "rez_no": "R-1018",
+    "musteri": {
+      "ad": "Kerem",
+      "soyad": "Yıldırım",
+      "telefon": "05051236694"
+    },
+    "oda_no": "302",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-12-08",
+    "cikis": "2026-12-13",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 10530.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-29"
+  },
+  {
+    "rez_no": "R-1019",
+    "musteri": {
+      "ad": "Mert",
+      "soyad": "Uçar",
+      "telefon": "05403398214"
+    },
+    "oda_no": "102",
+    "oda_tipi": "Tek Kişilik",
+    "giris": "2026-12-09",
+    "cikis": "2026-12-12",
+    "kisi_sayisi": 1,
+    "gecelik_fiyat": 1350,
+    "toplam_ucret": 4320.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-30"
+  },
+  {
+    "rez_no": "R-1020",
+    "musteri": {
+      "ad": "Su",
+      "soyad": "Bayram",
+      "telefon": "05352650789"
+    },
+    "oda_no": "201",
+    "oda_tipi": "Tek Kişilik",
+    "giris": "2026-12-09",
+    "cikis": "2026-12-11",
+    "kisi_sayisi": 1,
+    "gecelik_fiyat": 1350,
+    "toplam_ucret": 2700.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-30"
+  },
+  {
+    "rez_no": "R-1021",
+    "musteri": {
+      "ad": "Kaan",
+      "soyad": "Tekin",
+      "telefon": "05065529430"
+    },
+    "oda_no": "206",
+    "oda_tipi": "Suit",
+    "giris": "2026-12-09",
+    "cikis": "2026-12-13",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 4450,
+    "toplam_ucret": 19580.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-11-30"
+  },
+  {
+    "rez_no": "R-1022",
+    "musteri": {
+      "ad": "Asya",
+      "soyad": "Yalçın",
+      "telefon": "05445017366"
+    },
+    "oda_no": "105",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-12-10",
+    "cikis": "2026-12-12",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 4290.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-12-01"
+  },
+  {
+    "rez_no": "R-1023",
+    "musteri": {
+      "ad": "Onur",
+      "soyad": "Sarı",
+      "telefon": "05371186402"
+    },
+    "oda_no": "204",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-12-10",
+    "cikis": "2026-12-13",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 6630.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-12-01"
+  },
+  {
+    "rez_no": "R-1024",
+    "musteri": {
+      "ad": "Ece",
+      "soyad": "Polat",
+      "telefon": "05346628031"
+    },
+    "oda_no": "306",
+    "oda_tipi": "Suit",
+    "giris": "2026-12-10",
+    "cikis": "2026-12-12",
+    "kisi_sayisi": 3,
+    "gecelik_fiyat": 4450,
+    "toplam_ucret": 9790.0,
+    "durum": "İptal",
+    "olusturma_tarihi": "2026-12-01"
+  },
+  {
+    "rez_no": "R-1025",
+    "musteri": {
+      "ad": "Ilgın",
+      "soyad": "Özer",
+      "telefon": "05318842075"
+    },
+    "oda_no": "303",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-12-11",
+    "cikis": "2026-12-14",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 6630.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-12-02"
+  },
+  {
+    "rez_no": "R-1026",
+    "musteri": {
+      "ad": "Emir",
+      "soyad": "Güneş",
+      "telefon": "05302264519"
+    },
+    "oda_no": "105",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-12-11",
+    "cikis": "2026-12-14",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 6630.0,
+    "durum": "İptal",
+    "olusturma_tarihi": "2026-12-02"
+  },
+  {
+    "rez_no": "R-1027",
+    "musteri": {
+      "ad": "Cem",
+      "soyad": "Avcı",
+      "telefon": "05427360518"
+    },
+    "oda_no": "306",
+    "oda_tipi": "Suit",
+    "giris": "2026-12-12",
+    "cikis": "2026-12-16",
+    "kisi_sayisi": 3,
+    "gecelik_fiyat": 4450,
+    "toplam_ucret": 18690.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-12-03"
+  },
+  {
+    "rez_no": "R-1028",
+    "musteri": {
+      "ad": "Baran",
+      "soyad": "Aydın",
+      "telefon": "05074409358"
+    },
+    "oda_no": "101",
+    "oda_tipi": "Tek Kişilik",
+    "giris": "2026-12-13",
+    "cikis": "2026-12-16",
+    "kisi_sayisi": 1,
+    "gecelik_fiyat": 1350,
+    "toplam_ucret": 4050.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-12-04"
+  },
+  {
+    "rez_no": "R-1029",
+    "musteri": {
+      "ad": "Nil",
+      "soyad": "Bozkurt",
+      "telefon": "05059927143"
+    },
+    "oda_no": "105",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-12-14",
+    "cikis": "2026-12-16",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 3900.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-12-05"
+  },
+  {
+    "rez_no": "R-1030",
+    "musteri": {
+      "ad": "Ilgaz",
+      "soyad": "Şahin",
+      "telefon": "05458830911"
+    },
+    "oda_no": "305",
+    "oda_tipi": "Aile Odası",
+    "giris": "2026-12-15",
+    "cikis": "2026-12-22",
+    "kisi_sayisi": 4,
+    "gecelik_fiyat": 2750,
+    "toplam_ucret": 18315.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-12-06"
+  },
+  {
+    "rez_no": "R-1031",
+    "musteri": {
+      "ad": "Selin",
+      "soyad": "Doğan",
+      "telefon": "05551873045"
+    },
+    "oda_no": "204",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-12-16",
+    "cikis": "2026-12-19",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 6240.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-12-07"
+  },
+  {
+    "rez_no": "R-1032",
+    "musteri": {
+      "ad": "Zehra",
+      "soyad": "Öztürk",
+      "telefon": "05312298746"
+    },
+    "oda_no": "304",
+    "oda_tipi": "Aile Odası",
+    "giris": "2026-12-17",
+    "cikis": "2026-12-21",
+    "kisi_sayisi": 4,
+    "gecelik_fiyat": 2750,
+    "toplam_ucret": 12100.0,
+    "durum": "İptal",
+    "olusturma_tarihi": "2026-12-08"
+  },
+  {
+    "rez_no": "R-1033",
+    "musteri": {
+      "ad": "Mert",
+      "soyad": "Uçar",
+      "telefon": "05403398214"
+    },
+    "oda_no": "202",
+    "oda_tipi": "Tek Kişilik",
+    "giris": "2026-12-18",
+    "cikis": "2026-12-20",
+    "kisi_sayisi": 1,
+    "gecelik_fiyat": 1350,
+    "toplam_ucret": 3240.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-12-09"
+  },
+  {
+    "rez_no": "R-1034",
+    "musteri": {
+      "ad": "Ozan",
+      "soyad": "Kurt",
+      "telefon": "05366120457"
+    },
+    "oda_no": "206",
+    "oda_tipi": "Suit",
+    "giris": "2026-12-20",
+    "cikis": "2026-12-25",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 4450,
+    "toplam_ucret": 22250.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-12-10"
+  },
+  {
+    "rez_no": "R-1035",
+    "musteri": {
+      "ad": "Defne",
+      "soyad": "Aksoy",
+      "telefon": "05324417820"
+    },
+    "oda_no": "104",
+    "oda_tipi": "Çift Kişilik",
+    "giris": "2026-12-24",
+    "cikis": "2026-12-28",
+    "kisi_sayisi": 2,
+    "gecelik_fiyat": 1950,
+    "toplam_ucret": 8580.0,
+    "durum": "Aktif",
+    "olusturma_tarihi": "2026-12-10"
+  }
+]

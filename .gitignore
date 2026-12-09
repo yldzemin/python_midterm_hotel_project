@@ -1,0 +1,12 @@
+# Sanal ortam ve Python önbelleği
+.venv/
+__pycache__/
+*.pyc
+
+# PyInstaller çıktıları
+build/
+dist/
+*.spec
+
+# Yarım kalmış güvenli yazma dosyaları
+data/*.tmp
