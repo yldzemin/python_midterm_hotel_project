@@ -22,6 +22,38 @@ from gui.theme import RENK, FONT, BOSLUK, get_takvim_ayarlari
 TAKVIMLER = []
 
 
+class TarihKutusu(DateEntry):
+    """
+    tkcalendar'ın DateEntry kutusu; Linux'ta donmaya yol açan iki davranışı sadeleştirildi.
+    1) Takvim odağı kaybedince DateEntry odağı focus_force() ile zorla geri alıyordu.
+       Pencere yöneticisi de odağı geri verince ikisi sonsuz döngüde odak kapışıyor,
+       hızlı tıklamalarda bütün ekran kilitlenebiliyordu. Burada odak asla zorla alınmaz.
+    2) Açılır okun adını bulmak için 10 ms'de bir yerleşimi baştan hesaplatan bir döngü
+       vardı. clam temasında bu ad hep "downarrow" olduğu için doğrudan yazılır.
+    Dışarı tıklanınca takvimi kapatma işini zaten close_takvimler() yapar.
+    """
+
+    OK_PARCASI = "downarrow"          # clam temasında açılır ok parçasının adı
+
+    def _determine_downarrow_name(self, event=None):
+        self._downarrow_name = self.OK_PARCASI
+
+    def _on_focus_out_cal(self, event):
+        """Takvim odağı kaybedince kapanır; tek istisna, farenin kutunun okunda olması."""
+        if self._is_fare_okta():
+            return                    # oka tıklanıyor; aç/kapa işini drop_down() yapar
+        self._top_cal.withdraw()
+        self.state(["!pressed"])
+
+    def _is_fare_okta(self) -> bool:
+        fare_x, fare_y = self.winfo_pointerxy()
+        x = fare_x - self.winfo_rootx()
+        y = fare_y - self.winfo_rooty()
+        if x < 0 or y < 0 or x >= self.winfo_width() or y >= self.winfo_height():
+            return False
+        return self.identify(x, y) == self.OK_PARCASI
+
+
 def close_takvimler(tiklanan=None):
     """
     Açık kalan takvimleri kapatır. tkcalendar'ın açılır takvimi ayrı bir penceredir ve
@@ -71,7 +103,7 @@ class FormField(tk.Frame):
             return ttk.Spinbox(self, from_=1, to=config.MAX_KISI, width=genislik,
                                font=FONT["rakam"])
         if tur == "date":
-            kutu = DateEntry(self, width=genislik, **get_takvim_ayarlari())
+            kutu = TarihKutusu(self, width=genislik, **get_takvim_ayarlari())
             kutu.configure(font=FONT["rakam"])
             TAKVIMLER.append(kutu)
             return kutu

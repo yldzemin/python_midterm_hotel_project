@@ -21,6 +21,11 @@ class OtelApp(tk.Tk):
 
     def __init__(self, otel):
         super().__init__()
+        # Linux'ta Tk her yazı kutusu için klavye giriş servisiyle (XIM / ibus) haberleşir;
+        # servis yavaşsa açılış ve kart açma saniyelerce donar. Türkçe harfler klavye
+        # düzeninden doğrudan geldiği için bu servise gerek yok, kapatılır.
+        # (Windows ve macOS'ta bu ayarın etkisi yoktur.)
+        self.tk.call("tk", "useinputmethods", False)
         self.otel = otel
         self.admin_girisli = False          # yönetici oturumu açık mı?
         self.title(config.OTEL_ADI + " Otel · Rezervasyon Sistemi")
