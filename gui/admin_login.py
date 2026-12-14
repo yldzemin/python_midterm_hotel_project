@@ -1,5 +1,6 @@
 """
-Yönetici giriş ekranı. Solda petrol panel ve otel adı, sağda kullanıcı adı / şifre formu.
+7.12.2026
+Yönetici giriş ekranı. Solda panel ve otel adı, sağda kullanıcı adı ve şifre formu bulunuyor.
 Kontrol servis katmanında (check_admin) yapılır; bu sayfa sadece sonucu gösterir.
 """
 
