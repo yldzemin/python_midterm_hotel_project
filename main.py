@@ -4,9 +4,19 @@ olduğunu kontrol eder, sonra veriyi yükleyip ana pencereyi açar.
 Çalıştırma: python main.py  (ya da calistirma/baslat.bat / calistirma/baslat.sh)
 """
 
+import os
 import sys
+from pathlib import Path
 
 import config
+
+# Windows'ta Python 3.13 sanal ortamında (venv) Tcl/Tk yolu bazen bulunamaz (init.tcl hatası).
+if sys.platform == "win32":
+    _tcl_klasor = Path(sys.base_prefix) / "tcl"
+    for _env_adi, _alt_klasor in (("TCL_LIBRARY", "tcl8.6"), ("TK_LIBRARY", "tk8.6")):
+        _aday = _tcl_klasor / _alt_klasor
+        if _env_adi not in os.environ and _aday.is_dir():
+            os.environ[_env_adi] = str(_aday)
 
 # Tkinter yoksa mesaj kutusu da açılamaz; bu yüzden uyarı konsola yazılır.
 try:

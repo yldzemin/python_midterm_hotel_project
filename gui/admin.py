@@ -1,6 +1,7 @@
 """
-Yönetici paneli. Solda petrol yan menü (SideNav), sağda seçili bölüm.
-Bölümler bir kez oluşturulur ve tkraise() ile değiştirilir; her gösterimde veri yenilenir.
+7.12.2026
+Yönetici paneli dosyası.
+Bölümler oluşturulup ve tkraise() ile değiştirilir. Her gösterimde veri yenileniyor.
 """
 
 import tkinter as tk

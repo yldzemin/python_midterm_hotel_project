@@ -126,7 +126,7 @@ DURUM_IPTAL = "İptal"
 DURUM_TUMU = "Tümü"
 DURUMLAR = [DURUM_TUMU, DURUM_AKTIF, DURUM_IPTAL]
 
-REZ_ON_EK = "R-"
+REZ_ON_EK = "KO-"
 ILK_REZ_NO = 1001
 
 # --- Girdi limitleri ---

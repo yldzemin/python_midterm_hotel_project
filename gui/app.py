@@ -12,6 +12,7 @@ from gui.theme import RENK, apply_theme
 from gui.widgets import close_takvimler
 from gui.home import HomePage
 from gui.customer import CustomerPage
+from gui.gallery import GalleryPage
 from gui.admin_login import AdminLoginPage
 from gui.admin import AdminPage
 
@@ -42,7 +43,8 @@ class OtelApp(tk.Tk):
         self.sayfalar = {}
         self.aktif_sayfa = None          # öndeki sayfanın adı
         sayfa_siniflari = {"home": HomePage, "customer": CustomerPage,
-                           "admin_login": AdminLoginPage, "admin": AdminPage}
+                           "gallery": GalleryPage, "admin_login": AdminLoginPage,
+                           "admin": AdminPage}
         for isim in sayfa_siniflari:
             sayfa = sayfa_siniflari[isim](kap, self)
             sayfa.grid(row=0, column=0, sticky="nsew")

@@ -727,11 +727,21 @@ class Ipucu:
         self.kimlik = None
         self.balon = tk.Toplevel(self.parca)
         self.balon.overrideredirect(True)          # başlık çubuğu ve kenarlık olmasın
-        x = self.parca.winfo_rootx()
-        y = self.parca.winfo_rooty() + self.parca.winfo_height() + 4
-        self.balon.geometry("+" + str(x) + "+" + str(y))
         tk.Label(self.balon, text=self.metin, font=FONT["kucuk"], fg=RENK["yuzey"],
                  bg=RENK["yazi"], padx=8, pady=3).pack()
+        self.balon.update_idletasks()
+        genislik = self.balon.winfo_reqwidth()
+        yukseklik = self.balon.winfo_reqheight()
+        ana = self.parca.winfo_toplevel()
+        sag_sinir = ana.winfo_rootx() + ana.winfo_width() - 8
+        alt_sinir = ana.winfo_rooty() + ana.winfo_height() - 8
+        x = self.parca.winfo_rootx()
+        if x + genislik > sag_sinir:
+            x = self.parca.winfo_rootx() + self.parca.winfo_width() - genislik
+        y = self.parca.winfo_rooty() + self.parca.winfo_height() + 4
+        if y + yukseklik > alt_sinir:
+            y = self.parca.winfo_rooty() - yukseklik - 6
+        self.balon.geometry("+" + str(max(x, 0)) + "+" + str(max(y, 0)))
 
     def _kapat(self):
         if self.kimlik is not None:

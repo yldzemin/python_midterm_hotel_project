@@ -89,9 +89,10 @@ class BasariPenceresi(ModalPencere):
                 + utils.format_para(rez.toplam_ucret))
         tk.Label(self, text=ozet, font=FONT["rakam"], fg=RENK["yazi"], bg=RENK["zemin"],
                  justify="left").pack(anchor="w")
-        tk.Label(self, text="Bu numarayla 'Rezervasyon Sorgula' sekmesinden rezervasyonunuzu\n"
-                 "görüntüleyebilir ya da iptal edebilirsiniz.", font=FONT["kucuk"],
-                 fg=RENK["soluk"], bg=RENK["zemin"], justify="left").pack(
+        tk.Label(self, text="Telefon numaranızla (" + rez.musteri.telefon
+                 + ") 'Rezervasyon Sorgula' sekmesinden\n"
+                 "rezervasyonunuzu görüntüleyebilir ya da iptal edebilirsiniz.",
+                 font=FONT["kucuk"], fg=RENK["soluk"], bg=RENK["zemin"], justify="left").pack(
             anchor="w", pady=(BOSLUK["s"], BOSLUK["m"]))
         ttk.Button(self, text="Tamam", style="Accent.TButton",
                    command=self.destroy).pack(anchor="e")

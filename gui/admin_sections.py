@@ -1,4 +1,5 @@
 """
+7.12.2026
 Yönetici panelinin bölümleri: Genel Bakış, Odalar, Rezervasyonlar, Müşteriler, Doluluk ve
 İstatistik. Her bölüm AdminSection'dan türer; on_show() her gösterimde veriyi servisten yeniler.
 Rezervasyon detay ve düzenleme pencereleri de bu dosyadadır.

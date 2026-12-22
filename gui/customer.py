@@ -103,7 +103,7 @@ class CustomerPage(BasePage):
     def on_hide(self):
         """
         Ana sayfaya dönülünce panel sıfırlanır: bir sonraki misafir ilk sekmeyi boş formlarla
-        görür, öncekinin adı, telefonu ya da rezervasyon numarası ekranda kalmaz.
+        görür, öncekinin adı, telefonu ya da sorguladığı rezervasyon ekranda kalmaz.
         """
         self.saat.durdur()               # sayfa görünmezken saat boşuna çizilmesin
         for sekme in self.sekmeler.values():
@@ -218,45 +218,54 @@ class SearchTab(BasePage):
 # ================================================================ 3. sekme
 
 class QueryTab(BasePage):
-    """Rezervasyon numarasıyla sorgulama ve iptal. İçerik sayfanın ortasında sabit bir sütunda."""
+    """Telefon numarasıyla rezervasyon sorgulama ve iptal. İçerik sayfanın ortasında sabit bir sütunda."""
 
     SUTUN_GENISLIGI = 600
 
     def __init__(self, parent, app):
         super().__init__(parent, app)
-        self.rez = None
+        self.rezervasyonlar = []    # sorgulanan telefona ait rezervasyon listesi
+        self.rez = None             # kartta gösterilen seçili rezervasyon
         # Ortadaki sütun sabit genişlikte; iki yandaki boş sütunlar kalan yeri eşit paylaşır
         self.columnconfigure(0, weight=1)
         self.columnconfigure(1, minsize=self.SUTUN_GENISLIGI)
         self.columnconfigure(2, weight=1)
         orta = tk.Frame(self, bg=RENK["zemin"])
-        orta.grid(row=0, column=1, sticky="new", pady=(BOSLUK["l"], 0))
+        orta.grid(row=0, column=1, sticky="new", pady=(BOSLUK["m"], 0))
         self._build_arama(orta)
         self._build_sonuc(orta)
 
     def _build_arama(self, orta):
-        """Ortalanmış başlık, açıklama ve arama satırı."""
+        """Ortalanmış başlık, açıklama ve telefon arama satırı."""
         tk.Label(orta, text="REZERVASYON SORGULA", font=FONT["etiket"], fg=RENK["mercan"],
                  bg=RENK["zemin"]).pack()
         tk.Label(orta, text="Rezervasyonunuzu bulun", font=FONT["baslik"], fg=RENK["yazi"],
                  bg=RENK["zemin"]).pack(pady=(4, 4))
-        tk.Label(orta, text="Rezervasyon numaranızı girin. R-1012, R1012 ya da 1012 "
-                 "yazabilirsiniz.", font=FONT["metin"], fg=RENK["soluk"],
-                 bg=RENK["zemin"]).pack()
+        tk.Label(orta, text="Rezervasyon yaparken kullandığınız telefon numarasını girin.",
+                 font=FONT["metin"], fg=RENK["soluk"], bg=RENK["zemin"]).pack()
         arama = tk.Frame(orta, bg=RENK["zemin"])
-        arama.pack(pady=(BOSLUK["l"], BOSLUK["xs"]))
-        self.rez_no = FormField(arama, "Rezervasyon no", genislik=26)
-        self.rez_no.pack(side="left", padx=(0, BOSLUK["s"]))
-        self.rez_no.bind_enter(self.search_rezervasyon)
+        arama.pack(pady=(BOSLUK["m"], BOSLUK["xs"]))
+        self.telefon = FormField(arama, "Telefon numarası", genislik=26)
+        self.telefon.pack(side="left", padx=(0, BOSLUK["s"]))
+        self.telefon.bind_enter(self.search_rezervasyon)
         ttk.Button(arama, text="Sorgula", style="Accent.TButton",
                    command=self.search_rezervasyon).pack(side="left", anchor="s")
-        tk.Label(orta, text="Numaranız, rezervasyon onaylandığında açılan pencerede yazar.",
+        tk.Label(orta, text="Örnek: 0532 123 45 67 · Boşluk bırakarak ya da bitişik yazabilirsiniz.",
                  font=FONT["kucuk"], fg=RENK["soluk"], bg=RENK["zemin"]).pack(
-            pady=(0, BOSLUK["l"]))
+            pady=(0, BOSLUK["m"]))
 
     def _build_sonuc(self, orta):
-        """Sorgu sonucu: rezervasyon kartı, altında solda not, sağda iptal butonu."""
+        """Sorgu sonucu: birden fazla kayıt varsa seçici, rezervasyon kartı ve iptal butonu."""
         self.sonuc = tk.Frame(orta, bg=RENK["zemin"])
+        self.secim_satiri = tk.Frame(self.sonuc, bg=RENK["zemin"])
+        self.secim_yazisi = tk.Label(self.secim_satiri, text="", font=FONT["kucuk"],
+                                     fg=RENK["soluk"], bg=RENK["zemin"])
+        self.secim_yazisi.pack(side="left")
+        self.rez_secici = ttk.Combobox(self.secim_satiri, state="readonly",
+                                       font=FONT["metin"])
+        self.rez_secici.pack(side="left", fill="x", expand=True, padx=(BOSLUK["s"], 0))
+        self.rez_secici.bind("<<ComboboxSelected>>", self._on_rez_secim)
+
         self.kart = RezervasyonKarti(self.sonuc)
         self.kart.pack(fill="x")
         alt = tk.Frame(self.sonuc, bg=RENK["zemin"])
@@ -268,13 +277,50 @@ class QueryTab(BasePage):
                                        style="Danger.TButton", command=self.cancel_rezervasyon)
         self.iptal_butonu.pack(side="right")
 
+    def _format_secenek(self, rez) -> str:
+        """Açılır listedeki tek rezervasyon satırı."""
+        return (rez.rez_no + " · Oda " + rez.oda_no + " · "
+                + utils.format_tarih(rez.giris) + " → " + utils.format_tarih(rez.cikis)
+                + " (" + rez.durum + ")")
+
+    def _guncelle_secici(self, secili_sira: int):
+        """Aynı telefona ait birden fazla kayıt varsa açılır seçiciyi gösterir, tekse gizler."""
+        if len(self.rezervasyonlar) <= 1:
+            self.secim_satiri.pack_forget()
+            return
+        secenekler = []
+        for rez in self.rezervasyonlar:
+            secenekler.append(self._format_secenek(rez))
+        self.secim_yazisi.configure(
+            text=str(len(self.rezervasyonlar)) + " rezervasyon bulundu:")
+        self.rez_secici.configure(values=secenekler)
+        self.rez_secici.current(secili_sira)
+        if self.secim_satiri.winfo_manager() == "":
+            self.secim_satiri.pack(fill="x", pady=(0, BOSLUK["xs"]), before=self.kart)
+
+    def _on_rez_secim(self, olay=None):
+        """Açılır listeden farklı bir rezervasyon seçilince kartı yeniler."""
+        sira = self.rez_secici.current()
+        if 0 <= sira < len(self.rezervasyonlar):
+            self.show_rezervasyon(self.rezervasyonlar[sira])
+
     def search_rezervasyon(self):
-        """Numarayı servise sorar, bulunursa kartı gösterir."""
-        rez = self.run_islem(self.otel.get_rezervasyon, self.rez_no.get())
-        if rez is None:
+        """Telefon numarasını servise sorar; bulunan rezervasyonları gösterir."""
+        liste = self.run_islem(self.otel.get_telefon_rezervasyonlari, self.telefon.get())
+        if liste is None:
+            self.rezervasyonlar = []
+            self.rez = None
             self.sonuc.pack_forget()
             return
-        self.show_rezervasyon(rez)
+        self.rezervasyonlar = liste
+        # Varsa önce iptal edilebilir (aktif ve tamamlanmamış) rezervasyonu seç
+        baslangic = 0
+        for sira, aday in enumerate(liste):
+            if self.otel.check_iptal_edilebilir(aday):
+                baslangic = sira
+                break
+        self._guncelle_secici(baslangic)
+        self.show_rezervasyon(liste[baslangic])
 
     def show_rezervasyon(self, rez):
         """Kartı doldurur; iptal edilemeyecek rezervasyonda buton pasif olur."""
@@ -293,7 +339,7 @@ class QueryTab(BasePage):
         self.sonuc.pack(fill="x")
 
     def cancel_rezervasyon(self):
-        """Onay alındıktan sonra rezervasyonu iptal eder."""
+        """Onay alındıktan sonra seçili rezervasyonu iptal eder."""
         if self.rez is None or check_modal_acik():
             return
         soru = (self.rez.rez_no + " numaralı rezervasyon iptal edilecek. Bu işlem geri "
@@ -304,15 +350,21 @@ class QueryTab(BasePage):
         if rez is not None:
             self.show_bilgi("Rezervasyon iptal edildi", rez.rez_no + " iptal edildi. Oda bu "
                             "tarihler için yeniden rezerve edilebilir.")
+            if rez in self.rezervasyonlar:
+                self._guncelle_secici(self.rezervasyonlar.index(rez))
             self.show_rezervasyon(rez)
 
     def reset(self):
-        """Numara kutusunu boşaltır ve sonuç kartını gizler."""
+        """Telefon kutusunu boşaltır ve sonuç kartını gizler."""
+        self.rezervasyonlar = []
         self.rez = None
-        self.rez_no.clear()
+        self.telefon.clear()
+        self.secim_satiri.pack_forget()
         self.sonuc.pack_forget()
 
     def on_show(self):
-        """Sekmeye her dönüşte gösterilen kart güncel durumla yenilenir."""
+        """Sekmeye her dönüşte gösterilen kayıtlar güncel durumla yenilenir."""
         if self.rez is not None and self.sonuc.winfo_ismapped():
+            if self.rez in self.rezervasyonlar:
+                self._guncelle_secici(self.rezervasyonlar.index(self.rez))
             self.show_rezervasyon(self.rez)

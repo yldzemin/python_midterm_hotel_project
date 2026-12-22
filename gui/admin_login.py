@@ -1,5 +1,6 @@
 """
-Yönetici giriş ekranı. Solda petrol panel ve otel adı, sağda kullanıcı adı / şifre formu.
+7.12.2026
+Yönetici giriş ekranı. Solda panel ve otel adı, sağda kullanıcı adı ve şifre formu bulunuyor.
 Kontrol servis katmanında (check_admin) yapılır; bu sayfa sadece sonucu gösterir.
 """
 
@@ -25,7 +26,7 @@ class AdminLoginPage(BasePage):
         self._build_form()
 
     def _build_panel(self):
-        """Sol petrol panel."""
+        """Sol panel."""
         panel = tk.Frame(self, bg=RENK["petrol"], padx=48, pady=56)
         panel.grid(row=0, column=0, sticky="nsew")
         tk.Label(panel, text=utils.tr_upper(config.OTEL_ADI), font=FONT["logo"], fg=RENK["yuzey"],

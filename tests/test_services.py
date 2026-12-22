@@ -95,18 +95,18 @@ class RezervasyonTesti(TemelTest):
 
     def test_basarili_rezervasyon(self):
         rez = self.rezerve_et()
-        self.assertEqual(rez.rez_no, "R-1001")
+        self.assertEqual(rez.rez_no, "KO-1001")
         self.assertEqual(rez.get_gece_sayisi(), 5)
         self.assertEqual(rez.musteri.telefon, "05324417820")
         self.assertEqual(rez.durum, config.DURUM_AKTIF)
         # Dosyaya yazıldı mı? Yeni bir servis aynı klasörden okuyunca görmeli
         yeni = OtelYonetimi(JsonDepo(self.klasor))
-        self.assertIn("R-1001", yeni.rezervasyonlar)
+        self.assertIn("KO-1001", yeni.rezervasyonlar)
 
     def test_rez_no_artar(self):
         self.rezerve_et()
         ikinci = self.rezerve_et(giris=gun(12, 1), cikis=gun(12, 3))
-        self.assertEqual(ikinci.rez_no, "R-1002")
+        self.assertEqual(ikinci.rez_no, "KO-1002")
 
     def test_kapasite_asimi(self):
         with self.assertRaises(DogrulamaHatasi):
@@ -169,14 +169,30 @@ class IptalTesti(TemelTest):
 
     def test_olmayan_rezervasyon(self):
         with self.assertRaises(BulunamadiHatasi):
-            self.otel.cancel_rezervasyon("R-9999")
+            self.otel.cancel_rezervasyon("KO-9999")
 
     def test_numara_kisa_yazim(self):
         rez = self.rezerve_et()
-        for yazim in ["R-1001", "R1001", "r1001", " r-1001 ", "R 1001", "1001"]:
+        for yazim in ["KO-1001", "KO1001", "ko1001", " ko-1001 ", "KO 1001", "1001"]:
             self.assertIs(self.otel.get_rezervasyon(yazim), rez)
         with self.assertRaises(BulunamadiHatasi):
             self.otel.get_rezervasyon("X1001")
+
+    def test_telefonla_sorgulama(self):
+        ilk = self.rezerve_et()
+        ikinci = self.rezerve_et(giris=gun(12, 1), cikis=gun(12, 4))
+        # Boşluklu ve bitişik yazım aynı telefonun tüm rezervasyonlarını (en yeni üstte) getirir
+        for yazim in ["05324417820", "0532 441 78 20", " 0532 441 7820 "]:
+            bulunan = self.otel.get_telefon_rezervasyonlari(yazim)
+            self.assertEqual(bulunan, [ikinci, ilk])
+
+    def test_telefonla_sorgulama_hatalar(self):
+        self.rezerve_et()
+        with self.assertRaises(BulunamadiHatasi):
+            self.otel.get_telefon_rezervasyonlari("05329999999")
+        for gecersiz in ["", "12345", "KO-1001", "03121234567"]:
+            with self.assertRaises(DogrulamaHatasi):
+                self.otel.get_telefon_rezervasyonlari(gecersiz)
 
 
 class GuncellemeTesti(TemelTest):
@@ -368,7 +384,7 @@ class RaporTesti(TemelTest):
         self.otel.cancel_rezervasyon(birinci.rez_no)
         ist = self.otel.get_istatistikler()
         self.assertEqual(ist["iptal"], 1)
-        self.assertEqual(ist["gelir"], self.otel.get_rezervasyon("R-1002").toplam_ucret)
+        self.assertEqual(ist["gelir"], self.otel.get_rezervasyon("KO-1002").toplam_ucret)
 
 
 class TarihYazisiTesti(unittest.TestCase):
